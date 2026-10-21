@@ -1,0 +1,1 @@
+MIT · [Source](https://github.com/MrAliev/local-ai-toolkit) · [Privacy](https://mraliev.github.io/local-ai-toolkit/privacy.html) · [Code signing policy](https://mraliev.github.io/local-ai-toolkit/code-signing-policy.html)
