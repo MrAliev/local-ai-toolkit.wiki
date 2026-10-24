@@ -68,4 +68,4 @@ sequenceDiagram
 
 ---
 
-Source: [5acfafa57826](https://github.com/MrAliev/local-ai-toolkit/tree/5acfafa5782654597ecc71808bf57f1a7a4e3719/docs/wiki). Changes via pull request.
+Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.

@@ -22,6 +22,13 @@ lai localai hooks install --root C:\work\myapp
 Подключение репозитория добровольное. Подключённый репозиторий не обязательно готов:
 проверьте этап и счётчики сборки. Не запускайте дублирующие сборки во время синхронизации.
 
+По умолчанию синхронизируется указанное рабочее дерево; `--all-worktrees` явно добавляет
+остальные. Оценка перед запуском учитывает весь запланированный объём, а текущий прогресс
+описывает выполняемый проход. Если общее время завершения неизвестно, оно так и указывается.
+Сохраните ID операции, показанный при запуске: команда
+`lai localai sync cancel --root C:\work\myapp --operation <GUID>` отменяет именно эту
+операцию. Тайм-аут клиента сам по себе не означает, что серверная операция остановилась.
+
 ## 3 · Актуальный контекст
 
 После сохранения правок, merge или смены ветки обновляйте индекс рабочего дерева до поиска.
@@ -42,4 +49,4 @@ lai localai hooks install --root C:\work\myapp
 
 ---
 
-Source: [5acfafa57826](https://github.com/MrAliev/local-ai-toolkit/tree/5acfafa5782654597ecc71808bf57f1a7a4e3719/docs/wiki). Changes via pull request.
+Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.

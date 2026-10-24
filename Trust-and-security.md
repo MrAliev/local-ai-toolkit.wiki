@@ -6,8 +6,8 @@
 | --- | --- |
 | Local inference | The broker uses the configured backend; a caller may forward returned data |
 | Package integrity | ECDSA-signed manifest and package hashes |
-| Release-asset attestation | Records published bytes; not automatically source-build provenance |
-| Windows publisher identity | SignPath onboarding planned; no certificate is claimed here |
+| Release-asset attestation | Records published bytes; does not by itself prove a build from the declared source |
+| Windows publisher identity | SignPath onboarding remains planned in [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210); no publisher certificate is confirmed here |
 
 ```mermaid
 ---
@@ -40,4 +40,4 @@ and manifest signature are computed.
 
 ---
 
-Source: [5acfafa57826](https://github.com/MrAliev/local-ai-toolkit/tree/5acfafa5782654597ecc71808bf57f1a7a4e3719/docs/wiki). Changes via pull request.
+Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.

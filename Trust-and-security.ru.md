@@ -6,8 +6,8 @@
 | --- | --- |
 | Локальные вычисления | Брокер использует настроенный backend; клиент может передать ответы дальше |
 | Целостность пакета | ECDSA-подпись манифеста и хеш пакета |
-| Аттестация assets | Фиксирует опубликованные байты; не заменяет provenance сборки из кода |
-| Издатель Windows | Подключение SignPath планируется; сертификат не заявляется |
+| Подтверждение артефактов релиза | Фиксирует байты опубликованных файлов; само по себе не доказывает сборку из заявленного исходного кода |
+| Издатель Windows | Подключение SignPath остаётся планом в [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210); наличие сертификата издателя здесь не подтверждается |
 
 ```mermaid
 ---
@@ -40,4 +40,4 @@ flowchart LR
 
 ---
 
-Source: [5acfafa57826](https://github.com/MrAliev/local-ai-toolkit/tree/5acfafa5782654597ecc71808bf57f1a7a4e3719/docs/wiki). Changes via pull request.
+Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.

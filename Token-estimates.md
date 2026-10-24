@@ -30,6 +30,10 @@ For an explicit text scenario: `S - V - 2R`, where `S` is necessary unseen sourc
 `V` the complete visible response and `R` the request. Local generation is not automatically
 credited as avoided cloud generation. Unknown provenance or an unknown baseline remains unknown.
 
+For log triage with a custom question, the comparison baseline is `UNKNOWN`; the entire
+log is not credited as avoided context. In compiler-log triage, the model-generated answer
+to that question is reported separately from the strictly verified diagnostic inventory.
+
 <details>
 <summary>Example: a 100,000-token file, a 4,000-token task</summary>
 
@@ -46,4 +50,4 @@ This example is not a measured result or an account charge.
 
 ---
 
-Source: [5acfafa57826](https://github.com/MrAliev/local-ai-toolkit/tree/5acfafa5782654597ecc71808bf57f1a7a4e3719/docs/wiki). Changes via pull request.
+Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
