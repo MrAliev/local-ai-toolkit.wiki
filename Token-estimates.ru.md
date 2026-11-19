@@ -2,32 +2,21 @@
 
 [English version](Token-estimates) · [Главная](Home.ru)
 
+Реализация и тесты учёта токенов указаны в [контрактах продукта](https://github.com/MrAliev/local-ai-toolkit/blob/main/README.ru.md#контракты-продукта-и-приёмка-релиза).
+
 **База сравнения — необходимый контекст запроса. Размер целого файла не заменяет её автоматически.**
 
+Оцените, какой контекст пришлось бы отправить в облако для этой задачи. Учтите только необходимые сведения, которых ещё нет в облачном контексте, и вычтите объём ответа и накладные расходы запроса. Если объём необходимого контекста неизвестен, оценку сделать нельзя.
+
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    primaryColor: "#CCE4F7"
-    primaryTextColor: "#1A1A1A"
-    primaryBorderColor: "#2D7FD3"
-    lineColor: "#0067C0"
-    secondaryColor: "#FAFAFA"
-    tertiaryColor: "#F3F3F3"
----
-flowchart TD
-  task["Контекст альтернативы известен?"] -->|Нет| unknown["Оценить нельзя"]
-  task -->|Да| seen["Уже был в облачном контексте?"]
-  seen -->|Да| zero["Без зачёта чтения источника"]
-  seen -->|Нет| credit["Зачёт только необходимого контекста"]
-  zero --> cost["Вычесть полный ответ и накладные расходы запроса"]
-  credit --> cost
-  cost --> result["Условная экономия или дополнительные токены"]
+flowchart TB
+  task{"Известен контекст?"} -->|Да| credit["Учесть нужный новый контекст"]
+  task -->|Нет| unknown["Нет оценки"]
+  credit --> cost["Вычесть ответ и расходы"]
+  cost --> result["Итоговая оценка токенов"]
 ```
 
-Явный текстовый сценарий: `S - V - 2R`, где `S` — необходимый новый контекст источника,
-`V` — полный видимый ответ, `R` — запрос. Локальная генерация автоматически
+Для текстовой задачи с явно заданным объёмом контекста расчёт выглядит так: `S - V - 2R`, где `S` — объём необходимого нового контекста, `V` — объём полного видимого ответа, `R` — объём запроса. Локальная генерация автоматически
 не считается сэкономленной облачной генерацией. Если происхождение данных или база
 сравнения неизвестны, оценка также остаётся неизвестной.
 
@@ -46,10 +35,10 @@ flowchart TD
 
 </details>
 
-[Учебный калькулятор](https://mraliev.github.io/local-ai-toolkit/?lang=ru#tokens) ·
-[Полная методика и ограничения](https://mraliev.github.io/local-ai-toolkit/token-comparison.ru.html).
+- [Учебный калькулятор](https://mraliev.github.io/local-ai-toolkit/?lang=ru#tokens)
+- [Полная методика и ограничения](https://mraliev.github.io/local-ai-toolkit/token-comparison.ru.html)
 
 
 ---
 
-Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
+Исходники: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Изменения вносятся через pull request.

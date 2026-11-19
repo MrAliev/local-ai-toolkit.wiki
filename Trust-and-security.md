@@ -2,42 +2,37 @@
 
 [Русская версия](Trust-and-security.ru) · [Home](Home)
 
-| Layer | Current boundary |
-| --- | --- |
-| Local inference | The broker uses the configured backend; a caller may forward returned data |
-| Package integrity | ECDSA-signed manifest and package hashes |
-| Release-asset attestation | Records published bytes; does not by itself prove a build from the declared source |
-| Windows publisher identity | SignPath onboarding remains planned in [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210); no publisher certificate is confirmed here |
+## What you can verify
+
+- **Where model calls go.** The shared broker calls the configured model backend. The calling client can forward returned data to another service.
+- **Package integrity.** The ECDSA signature verifies the release manifest. The manifest binds the package hash to the release.
+- **Which files were published.** The release workflow verifies uploaded files and records their digests. To trace the build to source, check the source commit and build attestation.
+- **Windows publisher identity.** Authenticode signing for project executables is tracked in [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210).
+
+## How releases are signed and published
+
+Open a pull request targeting the protected `releases` branch with `.github/release-request.json`. It names the version and an exact source commit that passed **Build and test** on `main`.
+
+After the PR checks pass and it is merged, **Release from PR** builds from the specified commit, signs the manifest automatically, and verifies the package. It checks the files uploaded to the draft before publishing and records the digests of the published files.
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    primaryColor: "#CCE4F7"
-    primaryTextColor: "#1A1A1A"
-    primaryBorderColor: "#2D7FD3"
-    lineColor: "#0067C0"
-    secondaryColor: "#FAFAFA"
-    tertiaryColor: "#F3F3F3"
----
-flowchart LR
-  source["Reviewed source"] --> build["Trusted CI build"]
-  build --> approval["Human signing approval"]
-  approval --> own["Sign own PE binaries"]
-  own --> package["Final ZIP"]
-  package --> manifest["Hash and sign manifest"]
-  manifest --> verify["Verify and publish"]
+flowchart TB
+  request["PR into releases"] --> check["Check request and CI"]
+  check --> merge["Merge the PR"]
+  merge --> build["Build from main"]
+  build --> sign["Sign and verify"]
+  sign --> assets["Verify assets and publish"]
+  assets --> record["Record published digests"]
 ```
 
-This is the **target signing route**, not proof that a signed release already exists.
-Do not sign upstream DLLs as project-owned code. Do not modify a package after its hash
-and manifest signature are computed.
+Keep the package intact after signing its manifest. See the [release runbook](https://mraliev.github.io/local-ai-toolkit/publication.html) for the release request fields, prereleases and verification steps.
 
-[Code signing policy](https://mraliev.github.io/local-ai-toolkit/code-signing-policy.html) · [Privacy](https://mraliev.github.io/local-ai-toolkit/privacy.html) ·
-[Publication checklist](https://mraliev.github.io/local-ai-toolkit/publication.html) · [Report a vulnerability privately](https://github.com/MrAliev/local-ai-toolkit/blob/main/SECURITY.md).
+Authenticode is a separate step for signing Windows binaries owned by the project. The planned process and rules for third-party DLLs are in the [code signing policy](https://mraliev.github.io/local-ai-toolkit/code-signing-policy.html).
+
+- [Privacy policy](https://mraliev.github.io/local-ai-toolkit/privacy.html)
+- [Report a vulnerability privately](https://github.com/MrAliev/local-ai-toolkit/blob/main/SECURITY.md)
 
 
 ---
 
-Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
+Source: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Changes via pull request.

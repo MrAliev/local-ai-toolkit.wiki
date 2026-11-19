@@ -2,42 +2,37 @@
 
 [English version](Trust-and-security) · [Главная](Home.ru)
 
-| Уровень | Текущая граница |
-| --- | --- |
-| Локальные вычисления | Брокер использует настроенный backend; клиент может передать ответы дальше |
-| Целостность пакета | ECDSA-подпись манифеста и хеш пакета |
-| Подтверждение артефактов релиза | Фиксирует байты опубликованных файлов; само по себе не доказывает сборку из заявленного исходного кода |
-| Издатель Windows | Подключение SignPath остаётся планом в [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210); наличие сертификата издателя здесь не подтверждается |
+## Что можно проверить
+
+- **Куда уходят запросы к модели.** Общий брокер обращается к настроенному серверу моделей. Клиент может передать полученные данные другому сервису.
+- **Целостность пакета.** ECDSA-подпись позволяет проверить манифест релиза. В манифесте указан хеш пакета.
+- **Какие файлы опубликованы.** Сценарий релиза проверяет загруженные файлы и фиксирует их хеши. Чтобы связать сборку с исходным кодом, сверьте коммит и аттестацию сборки.
+- **Издатель приложений Windows.** Подпись исполняемых файлов проекта через Authenticode отслеживается в [#210](https://github.com/MrAliev/local-ai-toolkit/issues/210).
+
+## Как подписывается и публикуется релиз
+
+Откройте PR с файлом `.github/release-request.json` в защищённую ветку `releases`. В запросе на выпуск укажите версию и точный коммит из `main`, для которого прошла проверка **Build and test**.
+
+После успешных проверок и слияния PR сценарий **Release from PR** собирает пакет из указанного коммита, автоматически подписывает манифест и проверяет пакет. Перед публикацией он проверяет загруженные в черновик файлы, затем фиксирует хеши опубликованных файлов.
 
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    primaryColor: "#CCE4F7"
-    primaryTextColor: "#1A1A1A"
-    primaryBorderColor: "#2D7FD3"
-    lineColor: "#0067C0"
-    secondaryColor: "#FAFAFA"
-    tertiaryColor: "#F3F3F3"
----
-flowchart LR
-  source["Проверенный код"] --> build["Доверенная сборка CI"]
-  build --> approval["Ручное одобрение подписи"]
-  approval --> own["Подпись собственных PE"]
-  own --> package["Итоговый ZIP"]
-  package --> manifest["Хеш и подпись манифеста"]
-  manifest --> verify["Проверка и публикация"]
+flowchart TB
+  request["PR в releases"] --> check["Проверить запрос и CI"]
+  check --> merge["Слить PR"]
+  merge --> build["Собрать из main"]
+  build --> sign["Подписать и проверить"]
+  sign --> assets["Проверить файлы и опубликовать"]
+  assets --> record["Записать хеши файлов"]
 ```
 
-Это **целевой маршрут подписи**, а не доказательство существования подписанного релиза.
-Не подписывайте чужие DLL как собственный код. Не меняйте пакет после вычисления
-хеша и подписи манифеста.
+Не изменяйте пакет после подписания манифеста. Поля запроса, правила предварительных выпусков и шаги проверки описаны в [руководстве по публикации](https://mraliev.github.io/local-ai-toolkit/publication.ru.html).
 
-[Политика подписи](https://mraliev.github.io/local-ai-toolkit/code-signing-policy.ru.html) · [Конфиденциальность](https://mraliev.github.io/local-ai-toolkit/privacy.ru.html) ·
-[Проверки публикации](https://mraliev.github.io/local-ai-toolkit/publication.ru.html) · [Приватное сообщение об уязвимости](https://github.com/MrAliev/local-ai-toolkit/blob/main/SECURITY.ru.md).
+Authenticode предназначена для подписи собственных исполняемых файлов проекта под Windows. План внедрения и правила для сторонних DLL описаны в [политике подписи](https://mraliev.github.io/local-ai-toolkit/code-signing-policy.ru.html).
+
+- [Политика конфиденциальности](https://mraliev.github.io/local-ai-toolkit/privacy.ru.html)
+- [Сообщить об уязвимости приватно](https://github.com/MrAliev/local-ai-toolkit/blob/main/SECURITY.ru.md)
 
 
 ---
 
-Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
+Исходники: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Изменения вносятся через pull request.

@@ -2,28 +2,18 @@
 
 [Русская версия](Token-estimates.ru) · [Home](Home)
 
+See the token accounting row in the [product contracts](https://github.com/MrAliev/local-ai-toolkit/blob/main/README.md#product-contracts-and-release-acceptance) for the implementation and its checks.
+
 **Necessary request context is the baseline. Whole-file sizes are not a universal substitute.**
 
+Start with the context the alternative cloud request would have needed. Credit only context the cloud has not already seen, then subtract the response and request overhead. An unknown baseline produces no estimate.
+
 ```mermaid
----
-config:
-  theme: base
-  themeVariables:
-    primaryColor: "#CCE4F7"
-    primaryTextColor: "#1A1A1A"
-    primaryBorderColor: "#2D7FD3"
-    lineColor: "#0067C0"
-    secondaryColor: "#FAFAFA"
-    tertiaryColor: "#F3F3F3"
----
-flowchart TD
-  task["Alternative task context known?"] -->|No| unknown["Cannot estimate"]
-  task -->|Yes| seen["Already in cloud context?"]
-  seen -->|Yes| zero["No source-reading credit"]
-  seen -->|No| credit["Credit only declared necessary context"]
-  zero --> cost["Subtract complete response and request overhead"]
-  credit --> cost
-  cost --> result["Conditional saving or additional tokens"]
+flowchart TB
+  task{"Known cloud context?"} -->|Yes| credit["Count needed unseen context"]
+  task -->|No| unknown["No estimate"]
+  credit --> cost["Subtract response and overhead"]
+  cost --> result["Net token estimate"]
 ```
 
 For an explicit text scenario: `S - V - 2R`, where `S` is necessary unseen source context,
@@ -44,10 +34,10 @@ This example is not a measured result or an account charge.
 
 </details>
 
-[Try the illustrative calculator](https://mraliev.github.io/local-ai-toolkit/#tokens) ·
-[Full methodology and limits](https://mraliev.github.io/local-ai-toolkit/token-comparison.html).
+- [Illustrative calculator](https://mraliev.github.io/local-ai-toolkit/#tokens)
+- [Full methodology and limits](https://mraliev.github.io/local-ai-toolkit/token-comparison.html)
 
 
 ---
 
-Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
+Source: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Changes via pull request.

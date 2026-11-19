@@ -2,16 +2,19 @@
 
 [English version](Community) · [Главная](Home.ru)
 
-| Вклад | Что делает его полезным |
-| --- | --- |
-| Сообщение об ошибке | Минимальное воспроизведение, версия, ожидание/результат и очищенная диагностика |
-| Документация | Точное поведение, парные EN/RU тексты и работающие ссылки |
-| Код | Отдельный PR, сначала падающий тест где уместно, полный набор и CI текущего head |
-| Архитектура | Задача пользователя, альтернативы, переход и доказательства |
+## Как помочь проекту
 
-Прочитайте [правила участия](https://github.com/MrAliev/local-ai-toolkit/blob/main/CONTRIBUTING.ru.md), [управление](https://mraliev.github.io/local-ai-toolkit/governance.ru.html),
-[правила сообщества](https://github.com/MrAliev/local-ai-toolkit/blob/main/CODE_OF_CONDUCT.ru.md) и [поддержку](https://mraliev.github.io/local-ai-toolkit/support.ru.html).
-Проект использует MIT; у зависимостей и моделей свои лицензии.
+- **Сообщите об ошибке.** Укажите версию, шаги воспроизведения, ожидаемый и фактический результат. Удалите из диагностики конфиденциальные данные.
+- **Уточните документацию.** Сверьте описание с поведением, обновите обе языковые версии и проверьте ссылки.
+- **Предложите изменение кода.** Откройте PR для одной задачи. При необходимости сначала добавьте тест, который воспроизводит ошибку. Запустите все тесты и проверьте CI для последнего коммита PR.
+- **Предложите изменение архитектуры.** Опишите задачу пользователя, варианты решения, переход и результаты проверки.
+
+- [Правила участия](https://github.com/MrAliev/local-ai-toolkit/blob/main/CONTRIBUTING.ru.md)
+- [Управление проектом](https://mraliev.github.io/local-ai-toolkit/governance.ru.html)
+- [Правила сообщества](https://github.com/MrAliev/local-ai-toolkit/blob/main/CODE_OF_CONDUCT.ru.md)
+- [Поддержка](https://mraliev.github.io/local-ai-toolkit/support.ru.html)
+
+Проект распространяется по лицензии MIT. У зависимостей и моделей свои лицензии.
 Не прикладывайте закрытый код, полные журналы или учётные данные к публичным сообщениям.
 
 Гарантии времени ответа нет. Одобрение релиза и подписи отделено от слияния PR.
@@ -19,4 +22,4 @@
 
 ---
 
-Source: [dedd223a9af7](https://github.com/MrAliev/local-ai-toolkit/tree/dedd223a9af7f332831ff799e0cfcfada8ca782b/docs/wiki). Changes via pull request.
+Исходники: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Изменения вносятся через pull request.
