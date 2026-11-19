@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TB
-  clients["Codex, Claude Code или CLI"] --> launcher["Программа запуска"]
+  clients["Клиенты MCP и CLI"] --> launcher["Программа запуска"]
   launcher --> tools["CodeSearch и LocalLm"]
   tools --> queue["Общая очередь"]
   queue --> broker["Брокер"]
@@ -41,4 +41,4 @@ flowchart TB
 
 ---
 
-Исходники: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Изменения вносятся через pull request.
+Исходники: [363cef9c3371](https://github.com/MrAliev/local-ai-toolkit/tree/363cef9c3371dbc060c1a796c8fe860ef6e048a2/docs/wiki). Изменения вносятся через pull request.

@@ -35,4 +35,4 @@ Authenticode is a separate step for signing Windows binaries owned by the projec
 
 ---
 
-Source: [e39e06a4d46b](https://github.com/MrAliev/local-ai-toolkit/tree/e39e06a4d46bc9bf806a7cc839c4b402fb509e64/docs/wiki). Changes via pull request.
+Source: [363cef9c3371](https://github.com/MrAliev/local-ai-toolkit/tree/363cef9c3371dbc060c1a796c8fe860ef6e048a2/docs/wiki). Changes via pull request.
